@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trang chủ</title>
+  </head>
+  <body>
+    <h1>Chào mừng đến với trang chủ!</h1>
+    <h3>Danh sách người dùng:</h3>
+    <ul>
+      <% if (data && data.length > 0) { %> <% data.forEach(function(user) { %>
+      <li>
+        ID: <%= user.id %> | Tên: <%= user.firstName %> | Email: <%= user.email
+        %>
+      </li>
+      <% }); %> <% } else { %>
+      <li>Không có người dùng nào.</li>
+      <% } %>
+    </ul>
+    <br />
+    <a href="/about">Đi đến trang About</a>
+    <br />
+    <a href="/crud">Đi đến trang Tạo người dùng</a>
+    <br />
+    <a href="/get-crud">Đi đến trang Thông tin tất cả người dùng</a>
+  </body>
+</html>
