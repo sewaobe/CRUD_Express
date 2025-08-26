@@ -1,55 +1,59 @@
-'use strict';
+// 20230826-create-users.ts
+
+const { DataTypes } = require('sequelize');
+
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
-  async up(queryInterface, Sequelize) {
+  async up(queryInterface: any): Promise<void> {
     await queryInterface.createTable('users', {
       id: {
         allowNull: false,
         autoIncrement: true,
         primaryKey: true,
-        type: Sequelize.INTEGER,
+        type: DataTypes.INTEGER,
       },
       email: {
-        type: Sequelize.STRING,
+        type: DataTypes.STRING,
       },
       password: {
-        type: Sequelize.STRING,
+        type: DataTypes.STRING,
       },
       firstName: {
-        type: Sequelize.STRING,
+        type: DataTypes.STRING,
       },
       lastName: {
-        type: Sequelize.STRING,
+        type: DataTypes.STRING,
       },
       address: {
-        type: Sequelize.STRING,
+        type: DataTypes.STRING,
       },
       phoneNumber: {
-        type: Sequelize.STRING,
+        type: DataTypes.STRING,
       },
       gender: {
-        type: Sequelize.BOOLEAN,
+        type: DataTypes.BOOLEAN,
       },
       image: {
-        type: Sequelize.STRING,
+        type: DataTypes.STRING,
       },
       roleId: {
-        type: Sequelize.STRING,
+        type: DataTypes.STRING,
       },
       positionId: {
-        type: Sequelize.STRING,
+        type: DataTypes.STRING,
       },
       createdAt: {
         allowNull: false,
-        type: Sequelize.DATE,
+        type: DataTypes.DATE,
       },
       updatedAt: {
         allowNull: false,
-        type: Sequelize.DATE,
+        type: DataTypes.DATE,
       },
     });
   },
-  async down(queryInterface, Sequelize) {
+
+  async down(queryInterface: any): Promise<void> {
     await queryInterface.dropTable('users');
   },
 };
